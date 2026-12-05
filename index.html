@@ -37,6 +37,10 @@
 <meta name="theme-color" id="themeColor" content="#0a1226">
 <meta name="format-detection" content="telephone=no">
 <title>Whether (or not)</title>
+<link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+<link rel="preconnect" href="https://swd.weatherflow.com" crossorigin>
+<link rel="dns-prefetch" href="https://geo.weather.gc.ca">
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -1646,7 +1650,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
     <div id="recent"></div>
     <div class="shh" id="savedH">Saved · top is Home · hold to drag</div>
     <div id="saved"></div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> (v2.226) · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.227)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -1668,7 +1672,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
       <div class="tpr" id="tpR7"><i></i><span>Rain today (cloud vs readings): not connected</span></div>
       <button class="tpx" id="tpRun" type="button" hidden data-hint="Run all the connection tests again">Run tests again</button>       <button class="tpx" id="tpCopy" type="button" hidden>Copy token</button> <button class="tpx" id="tpDel" type="button" hidden>Remove token</button>
     </div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> (v2.226) · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.227)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="tpConfirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="tpcT">
@@ -1769,7 +1773,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
 
 <script>
 'use strict';
-const VER='2.226';
+const VER='2.227';
 const LIKE=matchMedia('(max-width:900px), ' + '(min-width:901px) and (min-height:600px) and (orientation:landscape)');   // v2.59: phone look: phones, and iPad landscape
 /* v2.95: Mac only: the page is laid out on a fixed 16:9 stage (1600x900) and scaled to fit the window, so the layout never changes with window size */
 const MACMQ=matchMedia('(min-width:901px) and (min-height:600px) and (orientation:landscape) and (hover:hover) and (pointer:fine)');
@@ -2205,7 +2209,7 @@ async function load(manual){
 }
 function showError(){
   if(!S.data){ $('#right').style.display='none'; $('.now').style.display='none'; $('#tiles').style.display='none'; $('#strip').style.visibility='hidden';
-    let e=$('#err'); if(!e){e=document.createElement('div');e.id='err';e.innerHTML='<div><div style="font-size:20px;color:#fff;font-weight:800;margin-bottom:6px">Can’t reach the forecast</div>Check your connection and try again.</div><button id="retry">Retry</button>';$('#app').appendChild(e);e.querySelector('#retry').onclick=()=>{load(true)}}
+    let e=$('#err'); if(!e){e=document.createElement('div');e.id='err';e.innerHTML='<div><div style="font-size:20px;color:#fff;font-weight:800;margin-bottom:6px">Can’t reach the forecast</div>Check your connection and try again.</div><button id="retry" data-hint="Try loading the forecast again">Retry</button>';$('#app').appendChild(e);e.querySelector('#retry').onclick=()=>{load(true)}}
   }
 }
 function toast(t,ms=3500){const m=$('#msg');if(!t){m.hidden=true;return}m.textContent=t;m.hidden=false;{const T=$('#bigT'),r=T&&T.getBoundingClientRect();m.style.top=(r&&r.height>20&&r.bottom>0)?Math.round(r.top+r.height*.62)+'px':'';}   // v2.84: sits over the lower half of the big temperature
@@ -3550,7 +3554,7 @@ function slideIn(){
   els.forEach(el=>{ el.style.opacity=''; el.animate([{transform:`translateY(${D*70}px)`,opacity:0},{transform:'none',opacity:1}],{duration:400,easing:'cubic-bezier(.2,.85,.25,1)'}) });
   setTimeout(()=>{cycling=false},420);
 }
-$('#vtag').textContent='(v'+VER+')'; $('#vtag2').textContent='(v'+VER+')'; $('#rotv').textContent='(v'+VER+')';
+document.querySelectorAll('.verN').forEach(e=>{e.textContent='(v'+VER+')'}); $('#vtag').textContent='(v'+VER+')'; $('#vtag2').textContent='(v'+VER+')'; $('#rotv').textContent='(v'+VER+')';
 /* ---- v2.82: press and hold the title to go Home (first saved location, else Vancouver) ---- */
 (function(){
   const b=document.querySelector('.brand'); if(!b) return; let t=null,x0=0,y0=0,fired=false;
@@ -3769,16 +3773,19 @@ function guideHours(){
 (function(){
   const tip=document.createElement('div'); tip.id='tip'; tip.setAttribute('role','tooltip'); tip.hidden=true; document.body.appendChild(tip);
   const MAP={btn10:null,uC:'Show temperatures in °C',uF:'Show temperatures in °F',refresh:'Refresh the forecast',helpBtn:'Open the quick user guide',stBtn:'Open Settings: dark mode and Amankenzie Weather Station',
-    locBtn:'Change location (press and hold to lock or unlock)',lockSw:'Location Lock: stay on the city you picked',shClose:'Close Location',gClose:'Close the guide',stClose:'Close Settings',stLoc:'Open the Locations list',gps:'Use this device’s location',tpGo:'Connect your Tempest station',tpDel:'Remove the token from this device',tpCopy:'Copy the token so you can paste it into another app',tpcNo:'Cancel and keep the token',tpcYes:'Delete the token from this device'};
+    locBtn:'Change location (press and hold to lock or unlock)',lockSw:'Location Lock: stay on the city you picked',shClose:'Close Location',d10close:'Close the 10-day forecast',wxClose:'Close Wind Studio',cnClose:'Close Conditions',gClose:'Close the guide',stClose:'Close Settings',stLoc:'Open the Locations list',gps:'Use this device’s location',tpGo:'Connect your Tempest station',tpDel:'Remove the token from this device',tpCopy:'Copy the token so you can paste it into another app',tpcNo:'Cancel and keep the token',tpcYes:'Delete the token from this device'};
   Object.keys(MAP).forEach(id=>{ const el=document.getElementById(id); if(el&&MAP[id]) el.dataset.hint=MAP[id] });
   const text=b=>{ if(b.dataset.hint) return b.dataset.hint; if(b.dataset.m) return b.dataset.m==='eve'?'Show tonight, 6–10 PM':'Show conditions now'; if(b.dataset.dm) return {on:'Always use the night look',off:'Always use the day look',auto:'Follow daylight where you are'}[b.dataset.dm];
     if(b.classList.contains('sv')) return 'Save this location'; if(b.classList.contains('x')) return 'Remove this location';
+    /* v2.227: hints on tap targets that aren't buttons (saved and recent locations, 10-day rows) and on search results */
+    if(b.classList.contains('drow')) return 'Press and hold to open this day’s hourly page';
+    if(b.classList.contains('row')&&(b.dataset.s!=null||b.dataset.q!=null||b.dataset.r!=null)){ const n=b.querySelector('span'); return 'Show the weather for '+(n?n.textContent.trim():'this location') }
     const a=b.getAttribute('aria-label')||b.getAttribute('title')||(b.textContent||'').trim(); return /^done$/i.test(a)?'Close this window':a };
   let tm=null;
   const hide=()=>{ clearTimeout(tm); tm=null; tip.hidden=true };
   document.addEventListener('pointerover',e=>{
     if(e.pointerType!=='mouse') return;
-    const b=e.target.closest&&e.target.closest('button,[role=switch],[data-hint]'); if(!b){ hide(); return }
+    const b=e.target.closest&&e.target.closest('button,[role=switch],[data-hint],.row[data-s],.row[data-q],.drow'); if(!b){ hide(); return }
     const t=text(b); if(!t){ hide(); return }
     clearTimeout(tm); tm=setTimeout(()=>{ tip.textContent=t; tip.hidden=false; tip.style.left='0px'; tip.style.top='0px';
       const r=b.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight, vw=innerWidth, vh=innerHeight;
