@@ -155,6 +155,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .bigt .tpb{font-size:.3em;font-weight:700;margin-left:.15em;vertical-align:.55em}   /* v2.125 (temporary) */   /* v2.124 (temporary) */
 .bigt .tpst{display:inline-flex;flex-direction:column;align-items:flex-start;vertical-align:.3em;margin-left:.15em;letter-spacing:0}   /* v2.157: white forecast bracket with Tempest's yellow forecast bracket under it (iPad landscape only) */
 .bigt .tpst .tpb{margin-left:0;vertical-align:baseline;line-height:1.1}
+html.noFcBr .bigt .tpst,html.noFcBr .bigt>.tpb,html.noFcBr .scol .tp .tpw,html.noFcBr .scol .fl .flw{display:none!important}   /* v2.228: forecast brackets hidden (numbers kept; see FC_BRACKETS) */
 .bigt .tpst .tpf{font-size:.3em;font-weight:700;color:#f4b942;white-space:nowrap;line-height:1.1;letter-spacing:0}
 .hc.none{background:transparent!important;color:rgba(255,255,255,.85)!important;font-weight:600}
 .r.uv{height:clamp(24px,3.4vh,30px)}
@@ -1650,7 +1651,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
     <div id="recent"></div>
     <div class="shh" id="savedH">Saved · top is Home · hold to drag</div>
     <div id="saved"></div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.227)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.228)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -1672,7 +1673,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
       <div class="tpr" id="tpR7"><i></i><span>Rain today (cloud vs readings): not connected</span></div>
       <button class="tpx" id="tpRun" type="button" hidden data-hint="Run all the connection tests again">Run tests again</button>       <button class="tpx" id="tpCopy" type="button" hidden>Copy token</button> <button class="tpx" id="tpDel" type="button" hidden>Remove token</button>
     </div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.227)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.228)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="tpConfirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="tpcT">
@@ -1773,7 +1774,9 @@ body:not(.locked) .loc svg{fill:#f4b942}
 
 <script>
 'use strict';
-const VER='2.227';
+const VER='2.228';
+/* v2.228: iPad landscape: the white and yellow forecast brackets are hidden but still worked out. Set FC_BRACKETS to true to show them again */
+const FC_BRACKETS=false; document.documentElement.classList.toggle('noFcBr',!FC_BRACKETS);
 const LIKE=matchMedia('(max-width:900px), ' + '(min-width:901px) and (min-height:600px) and (orientation:landscape)');   // v2.59: phone look: phones, and iPad landscape
 /* v2.95: Mac only: the page is laid out on a fixed 16:9 stage (1600x900) and scaled to fit the window, so the layout never changes with window size */
 const MACMQ=matchMedia('(min-width:901px) and (min-height:600px) and (orientation:landscape) and (hover:hover) and (pointer:fine)');
@@ -3806,7 +3809,7 @@ $('#stBtn').onclick=()=>{ closeSheet(); openSettings() }; $('#stClose').onclick=
 $('#stLoc').onclick=()=>{ closeSettings(); openSheet() };   // v2.172: Locations button beside Done in Settings
 $('#settings').addEventListener('click',e=>{ if(e.target.id==='settings') closeSettings() });
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('#settings').hidden) closeSettings() });
-function openGuide(){ $('#gShoe').innerHTML=SHOE; $('#gVer').innerHTML='<span class="gw1">Whether</span><span class="gor">(or not)</span><span class="gv2">(v'+VER+')</span>'; guideHours(); { const gt=$('#gTemps'), gm=$('#gMap'); if(gt) gt.hidden=!IPADL(); if(gm) gm.hidden=!IPADL() }   // v2.178: yellow vs white temps explained, iPad landscape only
+function openGuide(){ $('#gShoe').innerHTML=SHOE; $('#gVer').innerHTML='<span class="gw1">Whether</span><span class="gor">(or not)</span><span class="gv2">(v'+VER+')</span>'; guideHours(); { const gt=$('#gTemps'), gm=$('#gMap'); if(gt) gt.hidden=!IPADL()||!FC_BRACKETS; if(gm) gm.hidden=!IPADL() }   // v2.178: yellow vs white temps explained, iPad landscape only
   { const gb=$('#guide .gb'), bi=$('#gBice'), on=!$('#bice').hidden; if(bi) on?gb.prepend(bi):gb.append(bi) }   // v2.58: black ice leads the guide only when it applies, otherwise it sits last
   $('#guide').hidden=false; $('#guide .gb').scrollTop=0 }
 function closeGuide(){ $('#guide').hidden=true }
