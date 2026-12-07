@@ -149,6 +149,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tpb{font-size:.42em;font-weight:800;color:#f4b942;margin-left:.2em;white-space:nowrap;letter-spacing:0}   /* v2.126 (temporary): Tempest values in the (or not) yellow */
 .tpy{color:#f4b942}
 .scol .fl b.tpy{color:#f4b942}   /* v2.159 */
+.scol.lrn{position:relative} .scol .lstar{position:absolute;top:7px;left:9px;width:15px;height:15px;color:#f4b942;filter:drop-shadow(0 0 1px rgba(0,0,0,.8));pointer-events:none} .scol .lstar svg{display:block;width:100%;height:100%}   /* v2.229: hours using your Amankenzie Learned forecast */
 .scol .fl .flw{font-size:.78em;font-weight:700;color:#fff;margin-left:.25em;white-space:nowrap}   /* v2.209 */
 .tpw{font-size:.36em;font-weight:700;color:#fff;margin-left:.2em;white-space:nowrap;letter-spacing:0}   /* v2.156 */
 .bigt .tpb{color:#fff}
@@ -1195,6 +1196,8 @@ body:not(.locked) .loc svg{fill:#f4b942}
 /* v2.171: Remove token asks first, in a floating pop-up above Settings */
 #tpConfirm{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 16px 16px;background:rgba(2,6,14,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #tpConfirm[hidden]{display:none}
+#lgConfirm{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 16px 16px;background:rgba(2,6,14,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}   /* v2.229: same pop-up for the Logs token */
+#lgConfirm[hidden]{display:none}
 .tpcc{width:min(380px,100%);box-sizing:border-box;padding:20px 18px 16px;border-radius:26px;background:linear-gradient(172deg,var(--sky1),var(--sky2));border:1px solid rgba(255,255,255,.28);box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);text-align:center;color:#fff;text-shadow:-1px -1px 0 rgba(0,0,0,.55),1px -1px 0 rgba(0,0,0,.55),-1px 1px 0 rgba(0,0,0,.55),1px 1px 0 rgba(0,0,0,.55)}
 .tpcc b{display:block;font-size:22px;font-weight:800;color:#f4b942;margin-bottom:8px}
 .tpcc p{margin:0 0 16px;font-size:15px;font-weight:600;line-height:1.4}
@@ -1651,7 +1654,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
     <div id="recent"></div>
     <div class="shh" id="savedH">Saved · top is Home · hold to drag</div>
     <div id="saved"></div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.228)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.229)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -1673,7 +1676,23 @@ body:not(.locked) .loc svg{fill:#f4b942}
       <div class="tpr" id="tpR7"><i></i><span>Rain today (cloud vs readings): not connected</span></div>
       <button class="tpx" id="tpRun" type="button" hidden data-hint="Run all the connection tests again">Run tests again</button>       <button class="tpx" id="tpCopy" type="button" hidden>Copy token</button> <button class="tpx" id="tpDel" type="button" hidden>Remove token</button>
     </div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.228)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="shh" id="lgH"><span class="amk">Amankenzie</span> Learned forecast</div>
+    <div class="tpbox" id="lgBox">
+      <p id="lgIntro">Paste the read-only token for your private Logs repo (the same one Station uses). At your home location, the first 3 hours then use your learned forecast, and feels like after that uses Environment Canada’s city page. It stays on this device and is sent only to GitHub.</p>
+      <form class="tpf" id="lgForm" autocomplete="off"><input id="lgTok" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Logs read-only token" aria-label="Logs read-only token"><button type="submit" id="lgGo">Connect</button></form>
+      <div class="tpr" id="lgR1"><i></i><span>Online copy: not connected</span></div>
+      <div class="tpr" id="lgR2"><i></i><span>Learned forecast: not connected</span></div>
+      <div class="tpr" id="lgR3"><i></i><span>Environment Canada city page: not connected</span></div>
+      <button class="tpx" id="lgRun" type="button" hidden>Run tests again</button> <button class="tpx" id="lgCopy" type="button" hidden>Copy token</button> <button class="tpx" id="lgDel" type="button" hidden>Remove token</button>
+    </div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.229)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+  </div>
+</div>
+<div id="lgConfirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="lgcT">
+  <div class="tpcc">
+    <b id="lgcT">Remove token?</b>
+    <p>Your Logs token will be deleted from this device and the hourly forecast will stop using your learned forecast and Environment Canada’s city page. Copy it first if you need it again.</p>
+    <div class="tpcb"><button type="button" id="lgcNo">Keep token</button><button type="button" id="lgcYes">Remove</button></div>
   </div>
 </div>
 <div id="tpConfirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="tpcT">
@@ -1703,6 +1722,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
       <div class="gi"><div class="gv"><div class="v-row"><span class="v-pill">Conditions</span></div></div><div class="gx"><b>Conditions</b><span>iPad landscape, at Home: opens every reading your station reports, each with a cheeky comment. Press Done or tap outside to close it.</span></div></div>
       <div class="gi" id="gMap" hidden><div class="gv"><div class="v-row"><span class="v-pill">Map</span></div></div><div class="gx"><b>Map</b><span>Left of Conditions: radar on a satellite map. The last 3 hours of radar flow straight into Environment Canada&#8217;s projected radar for about the next hour (shown in yellow, with a Forecast tag). The Forecast and History switches turn each part on or off (History starts off, so the map opens on the forecast). Rain rate (the default, like Environment Canada) colours it by how hard it falls, Rain / Snow by type; Radar switches the radar on and off, Recentre goes back to this city. Use + and − on the right (or pinch) to zoom, and the layers button below them to pick Satellite, Map, Terrain or Dark. Drag to move.</span></div></div>
       <div class="gi"><div class="gv"><div class="v-row"><span class="v-pill v-stn"><i class="ld" style="display:inline-block;flex:none;width:9px;height:9px;border-radius:50%;background:#5fd3a0"></i><span><span class="amk">Amankenzie</span> <br>Station</span></span></div></div><div class="gx"><b><span class="amk">Amankenzie</span> Station</b><span>At Home, with your Tempest connected, the temperature, Feels like, wind (with its live dial), rain and shoe conditions come from your own station. Everything else stays forecast.</span></div></div>
+      <div class="gi" id="gLrn" hidden><div class="gv"><div class="v-row" style="align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" style="color:#f4b942"><path d="M12 2.6l2.9 6 6.5.9-4.8 4.5 1.2 6.5L12 17.4l-5.8 3.1 1.2-6.5L2.6 9.5l6.5-.9z" fill="currentColor"/></svg><span style="font-size:24px;font-weight:800;color:#f4b942">7°</span><span style="font-size:24px;font-weight:800;color:#fff">5°</span></div></div><div class="gx"><b>Learned hours</b><span>At your home location, a yellow star marks the next 3 hours: they use your <span class="amk">Amankenzie</span> Learned forecast from Station, which beats the others that close in. After that, temperature is Tempest’s forecast in yellow and feels like is Environment Canada’s in white. Needs your Logs token in Settings.</span></div></div>
       <div class="gi" id="gTemps" hidden><div class="gv"><div class="v-row" style="font-size:30px;font-weight:800;align-items:baseline;gap:4px"><span style="color:#f4b942">7°</span><span style="font-size:15px;color:#fff">(6°)</span><span style="font-size:15px;color:#f4b942">(7°)</span></div></div><div class="gx"><b>Yellow vs white temperatures</b><span><b style="color:#f4b942">Yellow</b> is your <span class="amk">Amankenzie</span> Station: the big temperature is its live reading, and yellow brackets are its own forecast. <b>White brackets</b> are the Environment Canada forecast. In Next 24 hours the yellow figure is the station’s hourly forecast with Environment Canada’s in white brackets; Now is the live reading.</span></div></div>
       <div class="gi gwx"><div class="gv"><svg class="v-wx" viewBox="0 0 58 58" aria-hidden="true"><circle class="o" cx="29" cy="29" r="26"/><circle class="r" cx="29" cy="29" r="20"/><path d="M29 12l-7 15h14z"/></svg></div><div class="gx"><b>Wind <i class="yor">Studio</i></b><span>Press and hold the Wind box for six live views of the wind.</span></div></div>
       <div class="gi"><div class="gv"><svg class="v-sw" viewBox="0 0 128 56" aria-hidden="true"><path class="ar" d="M52 18L64 6L76 18M52 38L64 50L76 38"/><circle cx="64" cy="28" r="7"/></svg></div><div class="gx"><b>Cycle Through Saved Locations</b><span>Swipe up or down on the main screen (or two fingers on an iPad keyboard trackpad). Rolls round from the last place to the first.</span></div></div>
@@ -1774,7 +1794,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
 
 <script>
 'use strict';
-const VER='2.228';
+const VER='2.229';
 /* v2.228: iPad landscape: the white and yellow forecast brackets are hidden but still worked out. Set FC_BRACKETS to true to show them again */
 const FC_BRACKETS=false; document.documentElement.classList.toggle('noFcBr',!FC_BRACKETS);
 const LIKE=matchMedia('(max-width:900px), ' + '(min-width:901px) and (min-height:600px) and (orientation:landscape)');   // v2.59: phone look: phones, and iPad landscape
@@ -2522,6 +2542,80 @@ const TW=(()=>{
   const snap=()=>({token:!!st.token,home:isHome(),fresh:fresh(),raw:st.raw,cc:st.cc,gh:st.gh,bh:st.bh,hw:st.hw});   // v2.173
   return {overlay,mount,start,fcT,fcF,fcNow,wind,snap,at:()=>st.obs?st.obs.t*1000:Date.now()};
 })();
+/* v2.229: Amankenzie Learned forecast (hours 1–3) and Environment Canada's city-page feels-like (hours 4–24), home location, iPad landscape.
+   Both come from the copy your Mac mini pushes to the private Logs repo every 15 minutes (Station server v1.23 adds the city page),
+   read with a read-only token kept on this device. Station scores: learned wins hours 1–3 for temperature and feels like;
+   from hour 4 Tempest wins temperature and Environment Canada's city page wins feels like. */
+const LG=(()=>{
+  const API='https://api.github.com/repos/voodoovid/logs/contents/', REF='?ref=live', KEY='logsToken';
+  const st={token:'',man:null,fc:null,ec:null,at:0,busy:null};
+  try{ st.token=localStorage.getItem(KEY)||'' }catch(e){}
+  const isHome=()=>{ try{ return !!S.loc&&key(S.loc)===key(homeLoc()) }catch(e){ return false } };
+  const on=()=>!!st.token&&isHome()&&!S.offline;
+  const mark=(n,state,msg)=>{ const r=document.getElementById('lgR'+n); if(!r) return; r.className='tpr'+(state==='fail'?' fail':''); r.firstElementChild.className=state||''; r.lastElementChild.textContent=msg };
+  const ago=sec=>{ const m=Math.round(sec/60); return m<1?'just now':m<60?m+' min ago':Math.floor(m/60)+' h '+(m%60)+' min ago' };
+  async function gh(path){
+    const r=await fetch(API+path+REF,{cache:'no-store',headers:{Authorization:'Bearer '+st.token,Accept:'application/vnd.github.raw+json'}});
+    if(!r.ok) throw new Error(r.status===401?'token refused':r.status===403?'token not allowed (needs read access to Logs)':r.status===404?'not in the online copy':'HTTP '+r.status);
+    return r.json() }
+  /* the same feels-like Station works out: wind chill at 10° or below with a breeze over 4.8 km/h, humidex at 20° or above */
+  function feels(t,v,td){ if(t==null) return null;
+    if(t<=10&&v!=null&&v>4.8){ const q=Math.pow(v,.16); return 13.12+.6215*t-11.37*q+.3965*t*q }
+    if(t>=20&&td!=null){ const e=6.11*Math.exp(5417.753*(1/273.16-1/(273.15+td))), h=t+.5555*(e-10); return h>t?h:t }
+    return t }
+  const ep=t=>{ const o=S.data&&S.data.utc_offset_seconds; return o==null?null:Date.parse(t+':00Z')/1000-o };   // the column's local time → seconds
+  const fcOK=()=>{ const f=st.fc; return !!f&&f.ready!==false&&Array.isArray(f.hourly)&&f.hourly.length>1&&Date.now()/1000-f.issued<75*60 };
+  const ecOK=()=>{ const e=st.ec; return !!e&&Array.isArray(e.hours)&&e.hours.length>0&&!!e.issued&&Date.now()/1000-e.issued<6*3600 };
+  /* learned temperature and feels-like at the column's clock time: each learned hour covers t..t+1 h, so it sits at its half hour; in between, interpolate */
+  function lrn(t){
+    if(!on()||!fcOK()) return null; const E=ep(t); if(E==null) return null;
+    const H=st.fc.hourly.filter(h=>h.temp_l!=null).map(h=>({m:h.t+1800,T:h.temp_l,W:h.wind_kmh}));
+    for(let i=0;i<H.length-1;i++){ const a=H[i],b=H[i+1]; if(E>=a.m&&E<=b.m){ const f=(E-a.m)/(b.m-a.m), T=a.T+(b.T-a.T)*f, W=(a.W!=null&&b.W!=null)?a.W+(b.W-a.W)*f:(a.W??b.W);
+      return {t:T,f:feels(T,W,st.fc.now?st.fc.now.dew:null)} } }
+    return null }
+  function ecF(t){ if(!on()||!ecOK()) return null; const E=ep(t); if(E==null) return null; const h=st.ec.hours.find(x=>Math.abs(x.t-E)<60); return h&&h.feels!=null?h.feels:null }
+  async function load(force){
+    if(!st.token) return; if(st.busy) return st.busy;
+    if(!force&&Date.now()-st.at<240000) return;
+    st.busy=(async()=>{
+      mark(1,'wait','Online copy: checking…'); mark(2,'wait','Learned forecast: checking…'); mark(3,'wait','Environment Canada city page: checking…');
+      try{ st.man=await gh('manifest.json'); const a=(Date.now()-Date.parse(st.man.pushed_at))/1000;
+        mark(1,a<45*60?'pass':'fail','Online copy: Station '+(st.man.version||'')+', pushed '+ago(a)+(a<45*60?'':' (should be every 15 min)')) }
+      catch(e){ st.man=null; mark(1,'fail','Online copy: '+e.message) }
+      try{ st.fc=await gh('api/forecast.json');
+        if(fcOK()) mark(2,'pass','Learned forecast: '+st.fc.hourly.length+' hours, made '+ago(Date.now()/1000-st.fc.issued)+(st.fc.method==='learning'?' (learning live)':' (learning not live in Station yet)'));
+        else mark(2,'fail','Learned forecast: too old or not ready') }
+      catch(e){ st.fc=null; mark(2,'fail','Learned forecast: '+e.message) }
+      try{ st.ec=await gh('api/ecfc.json');
+        if(ecOK()) mark(3,'pass','Environment Canada city page: '+st.ec.hours.length+' hours, issued '+ago(Date.now()/1000-st.ec.issued));
+        else mark(3,'fail','Environment Canada city page: too old or empty') }
+      catch(e){ st.ec=null; mark(3,'fail','Environment Canada city page: '+(e.message==='not in the online copy'?'not in the online copy yet (install Station server v1.23 on the Mac mini)':e.message)) }
+      st.at=Date.now(); st.busy=null; if(S.data) render() })();
+    return st.busy }
+  function ui(){
+    const has=!!st.token; const g=id=>document.getElementById(id);
+    if(g('lgForm')) g('lgForm').hidden=has; ['lgDel','lgCopy','lgRun'].forEach(id=>{ if(g(id)) g(id).hidden=!has });
+    if(!has){ mark(1,'','Online copy: not connected'); mark(2,'','Learned forecast: not connected'); mark(3,'','Environment Canada city page: not connected') } }
+  function start(){
+    ui(); load(true);
+    const g=id=>document.getElementById(id);
+    const form=g('lgForm'); if(form) form.addEventListener('submit',e=>{ e.preventDefault(); const inp=g('lgTok'), v=(inp.value||'').trim(); if(!v){ inp.focus(); return }
+      st.token=v; inp.value=''; inp.blur(); try{ localStorage.setItem(KEY,v) }catch(_){ mark(1,'fail','Online copy: could not save the token on this device'); return } ui(); load(true) });
+    const cf=g('lgConfirm'), cfNo=g('lgcNo'), cfYes=g('lgcYes'); const cfShow=v=>{ if(cf) cf.hidden=!v; if(v&&cfNo) cfNo.focus() };
+    if(g('lgDel')) g('lgDel').addEventListener('click',()=>cfShow(true));
+    if(cfNo) cfNo.addEventListener('click',()=>cfShow(false));
+    if(cfYes) cfYes.addEventListener('click',()=>{ cfShow(false); try{ localStorage.removeItem(KEY) }catch(_){} st.token=''; st.man=st.fc=st.ec=null; ui(); if(S.data) render() });
+    if(cf) cf.addEventListener('click',e=>{ if(e.target===cf) cfShow(false) });
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&cf&&!cf.hidden){ e.stopPropagation(); cfShow(false) } },true);
+    if(g('lgRun')) g('lgRun').addEventListener('click',()=>load(true));
+    const cpb=g('lgCopy'); if(cpb) cpb.addEventListener('click',async()=>{ const t=st.token; if(!t) return; let ok=false;
+      try{ await navigator.clipboard.writeText(t); ok=true }catch(e){ try{ const a=document.createElement('textarea'); a.value=t; a.style.cssText='position:fixed;opacity:0'; document.body.appendChild(a); a.select(); ok=document.execCommand('copy'); a.remove() }catch(_){} }
+      cpb.textContent=ok?'Copied':'Could not copy'; setTimeout(()=>{ cpb.textContent='Copy token' },1600) });
+    setInterval(()=>{ if(!document.hidden) load(false) },300000);   // the online copy changes every 15 minutes
+    document.addEventListener('visibilitychange',()=>{ if(!document.hidden) load(false) });
+  }
+  return {start,lrn,ecF,on}
+})();
 /* v2.179: Weather Map pop-up (iPad landscape only).
    v2.188: Tempest-style rework, proven first in Sandbox Map Test v0.98: satellite base map with place names, Environment Canada
    radar coloured by rain / snow / mixed (or by rain rate), 3 hours of 6-minute frames, "Nov 9 at 6:40 PM" time label,
@@ -3173,7 +3267,12 @@ function biWorst(j,ks,curIdx,C){ let b=null; ks.forEach(k=>{const r=blackIce(j,k
 const DROP='<svg viewBox="0 0 12 12"><path d="M6 1C6 1 2 5.6 2 8a4 4 0 0 0 8 0C10 5.6 6 1 6 1z"/></svg>';
 
 /* v2.209: iPad landscape, Home only, next 24 hours: Tempest's own feels-like forecast in yellow, with the Environment Canada (Open-Meteo GEM) forecast smaller in white brackets after it */
-const flv=(c0,C,t,feel)=>{ if(c0&&C._live) return `<b class="tpy">${fT(feel)}</b>`; if(!c0&&IPADL()&&!inDay()){ const f=TW.fcF(t); if(f!=null) return `<b class="tpy">${fT(f)}</b><small class="flw">(${fT(feel)})</small>` } return `<b>${fT(feel)}</b>` };
+/* v2.229: hours 1–3 use your Amankenzie Learned feels-like (yellow, starred); after that Environment Canada's city page in white (Open-Meteo GEM if it isn't in yet) */
+const flv=(c0,C,t,feel,L)=>{ if(c0&&C._live) return `<b class="tpy">${fT(feel)}</b>`;
+  if(L) return `<b class="tpy">${fT(L.f)}</b><small class="flw">(${fT(feel)})</small>`;
+  if(!c0&&IPADL()&&!inDay()&&LG.on()){ const e=LG.ecF(t); return e!=null?`<b>${fT(e)}</b><small class="flw">(${fT(feel)})</small>`:`<b>${fT(feel)}</b>` }
+  if(!c0&&IPADL()&&!inDay()){ const f=TW.fcF(t); if(f!=null) return `<b class="tpy">${fT(f)}</b><small class="flw">(${fT(feel)})</small>` } return `<b>${fT(feel)}</b>` };
+const LSTAR='<span class="lstar" title="Amankenzie Learned forecast" aria-label="Amankenzie Learned forecast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.9-4.8 4.5 1.2 6.5L12 17.4l-5.8 3.1 1.2-6.5L2.6 9.5l6.5-.9z" fill="currentColor"/></svg></span>';
 function renderStrip(j,C){
   const H=j.hourly, a=S.idx, N=Math.min(24,H.time.length-S.idx);   // fewer than 24 only on the last day, which opens at 6 AM
   const pr=i=>{const v=H.precipitation_probability[a+i];return v==null?0:clamp(v,0,100)};
@@ -3202,11 +3301,12 @@ function renderStrip(j,C){
     const ws=c0?(C.wind_speed_10m??H.wind_speed_10m?.[k]):H.wind_speed_10m?.[k];
     const gu=c0?(C.wind_gusts_10m??H.wind_gusts_10m?.[k]):H.wind_gusts_10m?.[k];
     const wdir=c0?(C.wind_direction_10m??H.wind_direction_10m?.[k]):H.wind_direction_10m?.[k];
+    const L=(!c0&&i>=1&&i<=3&&IPADL()&&!inDay())?LG.lrn(t):null;   // v2.229: the first 3 hours after Now use your learned forecast
     const arrow=wdir==null?'':`<svg viewBox="0 0 14 14" style="transform:rotate(${(wdir+180)%360}deg)"><path d="M7 12V2M3 6l4-4 4 4"/></svg>`;
-    out+=`<div class="scol${c0?' cur':''}${night?' nt':''}">${tm}
+    out+=`<div class="scol${c0?' cur':''}${night?' nt':''}${L?' lrn':''}">${L?LSTAR:''}${tm}
       <div>${ico(wx(code,isDay,mm).i)}</div>
-      <div class="tp">${(c0&&C._live)?`<span class="tpy">${fT(temp)}</span>`:tpMain(t,temp)}</div>
-      <div class="fl">Feels${flv(c0,C,t,feel)}</div>
+      <div class="tp">${(c0&&C._live)?`<span class="tpy">${fT(temp)}</span>`:L?`<span class="tpy">${fT(L.t)}</span><small class="tpw">(${fT(temp)})</small>`:tpMain(t,temp)}</div>
+      <div class="fl">Feels${flv(c0,C,t,feel,L)}</div>
       <div class="rc"><span class="p${pv>0?'':' z'}">${DROP}${p==null?'–':p+'%'}</span>${chart}
         <span class="mm${mmS>0?'':' z'}">${met()?(mmS>0?(mmS<10?mmS.toFixed(1):Math.round(mmS)):'0'):(mmS/25.4).toFixed(2)}<small>${met()?'mm':'in'}</small></span>
         ${bi.l>=BI_MIN?`<span class="bi${bi.l>=3?' hot':''}" style="--c:${bi.c}"><small>BLACK ICE</small><b>${bi.t}</b></span>`:`<span class="aw" style="color:${rw.c}">${rw.t}</span>`}</div>
@@ -3776,7 +3876,7 @@ function guideHours(){
 (function(){
   const tip=document.createElement('div'); tip.id='tip'; tip.setAttribute('role','tooltip'); tip.hidden=true; document.body.appendChild(tip);
   const MAP={btn10:null,uC:'Show temperatures in °C',uF:'Show temperatures in °F',refresh:'Refresh the forecast',helpBtn:'Open the quick user guide',stBtn:'Open Settings: dark mode and Amankenzie Weather Station',
-    locBtn:'Change location (press and hold to lock or unlock)',lockSw:'Location Lock: stay on the city you picked',shClose:'Close Location',d10close:'Close the 10-day forecast',wxClose:'Close Wind Studio',cnClose:'Close Conditions',gClose:'Close the guide',stClose:'Close Settings',stLoc:'Open the Locations list',gps:'Use this device’s location',tpGo:'Connect your Tempest station',tpDel:'Remove the token from this device',tpCopy:'Copy the token so you can paste it into another app',tpcNo:'Cancel and keep the token',tpcYes:'Delete the token from this device'};
+    locBtn:'Change location (press and hold to lock or unlock)',lockSw:'Location Lock: stay on the city you picked',shClose:'Close Location',d10close:'Close the 10-day forecast',wxClose:'Close Wind Studio',cnClose:'Close Conditions',gClose:'Close the guide',stClose:'Close Settings',stLoc:'Open the Locations list',gps:'Use this device’s location',tpGo:'Connect your Tempest station',tpDel:'Remove the token from this device',tpCopy:'Copy the token so you can paste it into another app',tpcNo:'Cancel and keep the token',lgGo:'Connect to your Logs online copy',lgRun:'Run the learned forecast tests again',lgCopy:'Copy the Logs token so you can paste it into another app',lgDel:'Remove the Logs token from this device',lgcNo:'Cancel and keep the Logs token',lgcYes:'Delete the Logs token from this device',tpcYes:'Delete the token from this device'};
   Object.keys(MAP).forEach(id=>{ const el=document.getElementById(id); if(el&&MAP[id]) el.dataset.hint=MAP[id] });
   const text=b=>{ if(b.dataset.hint) return b.dataset.hint; if(b.dataset.m) return b.dataset.m==='eve'?'Show tonight, 6–10 PM':'Show conditions now'; if(b.dataset.dm) return {on:'Always use the night look',off:'Always use the day look',auto:'Follow daylight where you are'}[b.dataset.dm];
     if(b.classList.contains('sv')) return 'Save this location'; if(b.classList.contains('x')) return 'Remove this location';
@@ -3809,7 +3909,7 @@ $('#stBtn').onclick=()=>{ closeSheet(); openSettings() }; $('#stClose').onclick=
 $('#stLoc').onclick=()=>{ closeSettings(); openSheet() };   // v2.172: Locations button beside Done in Settings
 $('#settings').addEventListener('click',e=>{ if(e.target.id==='settings') closeSettings() });
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('#settings').hidden) closeSettings() });
-function openGuide(){ $('#gShoe').innerHTML=SHOE; $('#gVer').innerHTML='<span class="gw1">Whether</span><span class="gor">(or not)</span><span class="gv2">(v'+VER+')</span>'; guideHours(); { const gt=$('#gTemps'), gm=$('#gMap'); if(gt) gt.hidden=!IPADL()||!FC_BRACKETS; if(gm) gm.hidden=!IPADL() }   // v2.178: yellow vs white temps explained, iPad landscape only
+function openGuide(){ $('#gShoe').innerHTML=SHOE; $('#gVer').innerHTML='<span class="gw1">Whether</span><span class="gor">(or not)</span><span class="gv2">(v'+VER+')</span>'; guideHours(); { const gt=$('#gTemps'), gm=$('#gMap'); if(gt) gt.hidden=!IPADL()||!FC_BRACKETS; const gl=$('#gLrn'); if(gl) gl.hidden=!IPADL(); if(gm) gm.hidden=!IPADL() }   // v2.178: yellow vs white temps explained, iPad landscape only
   { const gb=$('#guide .gb'), bi=$('#gBice'), on=!$('#bice').hidden; if(bi) on?gb.prepend(bi):gb.append(bi) }   // v2.58: black ice leads the guide only when it applies, otherwise it sits last
   $('#guide').hidden=false; $('#guide .gb').scrollTop=0 }
 function closeGuide(){ $('#guide').hidden=true }
@@ -4160,7 +4260,7 @@ document.addEventListener('visibilitychange',()=>{
   if(!moved&&(!S.data||Date.now()-S.data._at>10*60e3)) load();
 });
 setInterval(()=>{if(!document.hidden&&S.data&&Date.now()-S.data._at>15*60e3)load()},60e3);
-TW.start();
+TW.start(); LG.start();
 /* v2.155: roll the hourly panel forward at the top of each hour without waiting for a forecast reload */
 setInterval(()=>{ if(document.hidden||!S.data||S.day>0) return; const j=S.data; if(j.utc_offset_seconds==null) return;
   const ns=new Date(Date.now()+j.utc_offset_seconds*1000).toISOString().slice(0,13)+':00', i=j.hourly.time.findIndex(t=>t>=ns);
