@@ -1654,7 +1654,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
     <div id="recent"></div>
     <div class="shh" id="savedH">Saved · top is Home · hold to drag</div>
     <div id="saved"></div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.229)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.230)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -1685,7 +1685,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
       <div class="tpr" id="lgR3"><i></i><span>Environment Canada city page: not connected</span></div>
       <button class="tpx" id="lgRun" type="button" hidden>Run tests again</button> <button class="tpx" id="lgCopy" type="button" hidden>Copy token</button> <button class="tpx" id="lgDel" type="button" hidden>Remove token</button>
     </div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.229)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.230)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="lgConfirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="lgcT">
@@ -1794,7 +1794,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
 
 <script>
 'use strict';
-const VER='2.229';
+const VER='2.230';
 /* v2.228: iPad landscape: the white and yellow forecast brackets are hidden but still worked out. Set FC_BRACKETS to true to show them again */
 const FC_BRACKETS=false; document.documentElement.classList.toggle('noFcBr',!FC_BRACKETS);
 const LIKE=matchMedia('(max-width:900px), ' + '(min-width:901px) and (min-height:600px) and (orientation:landscape)');   // v2.59: phone look: phones, and iPad landscape
@@ -2565,7 +2565,8 @@ const LG=(()=>{
     return t }
   const ep=t=>{ const o=S.data&&S.data.utc_offset_seconds; return o==null?null:Date.parse(t+':00Z')/1000-o };   // the column's local time → seconds
   const fcOK=()=>{ const f=st.fc; return !!f&&f.ready!==false&&Array.isArray(f.hourly)&&f.hourly.length>1&&Date.now()/1000-f.issued<75*60 };
-  const ecOK=()=>{ const e=st.ec; return !!e&&Array.isArray(e.hours)&&e.hours.length>0&&!!e.issued&&Date.now()/1000-e.issued<6*3600 };
+  const ecAge=()=>{ const e=st.ec, t=e&&(e.fetched||e.issued); return t?Date.now()/1000-t:null };   // v2.230: judged by when the Mac mini downloaded it (some city-page issue times are hours in the future)
+  const ecOK=()=>{ const e=st.ec, a=ecAge(); return !!e&&Array.isArray(e.hours)&&e.hours.length>0&&a!=null&&a>-600&&a<3*3600 };
   /* learned temperature and feels-like at the column's clock time: each learned hour covers t..t+1 h, so it sits at its half hour; in between, interpolate */
   function lrn(t){
     if(!on()||!fcOK()) return null; const E=ep(t); if(E==null) return null;
@@ -2587,9 +2588,9 @@ const LG=(()=>{
         else mark(2,'fail','Learned forecast: too old or not ready') }
       catch(e){ st.fc=null; mark(2,'fail','Learned forecast: '+e.message) }
       try{ st.ec=await gh('api/ecfc.json');
-        if(ecOK()) mark(3,'pass','Environment Canada city page: '+st.ec.hours.length+' hours, issued '+ago(Date.now()/1000-st.ec.issued));
-        else mark(3,'fail','Environment Canada city page: too old or empty') }
-      catch(e){ st.ec=null; mark(3,'fail','Environment Canada city page: '+(e.message==='not in the online copy'?'not in the online copy yet (install Station server v1.23 on the Mac mini)':e.message)) }
+        if(ecOK()) mark(3,'pass','Environment Canada city page: '+st.ec.hours.length+' hours, downloaded '+ago(ecAge()));
+        else mark(3,'fail','Environment Canada city page: '+(ecAge()!=null&&st.ec.hours&&st.ec.hours.length?'last downloaded '+ago(ecAge())+' (too old; needs Station server v1.24)':'empty')) }
+      catch(e){ st.ec=null; mark(3,'fail','Environment Canada city page: '+(e.message==='not in the online copy'?'not in the online copy yet (install Station server v1.24 on the Mac mini)':e.message)) }
       st.at=Date.now(); st.busy=null; if(S.data) render() })();
     return st.busy }
   function ui(){
