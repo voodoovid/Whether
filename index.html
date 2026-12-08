@@ -1590,6 +1590,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
       <div class="tools">
         <button id="btn10" aria-label="10-day forecast">10-Day</button>
         <div class="seg" role="group" aria-label="Units"><button id="uC">°C</button><button id="uF">°F</button></div>
+        <button class="rbtn" id="setBtn" aria-label="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
         <button class="rbtn" id="refresh" aria-label="Refresh"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></button>
         <button class="rbtn hq" id="helpBtn" aria-label="User guide" aria-haspopup="dialog">?</button>
       </div>
@@ -1654,7 +1655,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
     <div id="recent"></div>
     <div class="shh" id="savedH">Saved · top is Home · hold to drag</div>
     <div id="saved"></div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.230)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.231)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -1685,7 +1686,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
       <div class="tpr" id="lgR3"><i></i><span>Environment Canada city page: not connected</span></div>
       <button class="tpx" id="lgRun" type="button" hidden>Run tests again</button> <button class="tpx" id="lgCopy" type="button" hidden>Copy token</button> <button class="tpx" id="lgDel" type="button" hidden>Remove token</button>
     </div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.230)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.231)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="lgConfirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="lgcT">
@@ -1794,7 +1795,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
 
 <script>
 'use strict';
-const VER='2.230';
+const VER='2.231';
 /* v2.228: iPad landscape: the white and yellow forecast brackets are hidden but still worked out. Set FC_BRACKETS to true to show them again */
 const FC_BRACKETS=false; document.documentElement.classList.toggle('noFcBr',!FC_BRACKETS);
 const LIKE=matchMedia('(max-width:900px), ' + '(min-width:901px) and (min-height:600px) and (orientation:landscape)');   // v2.59: phone look: phones, and iPad landscape
@@ -3876,7 +3877,7 @@ function guideHours(){
 /* ---- v2.167: every button shows a hint pop-up on hover (mouse or trackpad) ---- */
 (function(){
   const tip=document.createElement('div'); tip.id='tip'; tip.setAttribute('role','tooltip'); tip.hidden=true; document.body.appendChild(tip);
-  const MAP={btn10:null,uC:'Show temperatures in °C',uF:'Show temperatures in °F',refresh:'Refresh the forecast',helpBtn:'Open the quick user guide',stBtn:'Open Settings: dark mode and Amankenzie Weather Station',
+  const MAP={btn10:null,uC:'Show temperatures in °C',uF:'Show temperatures in °F',refresh:'Refresh the forecast',helpBtn:'Open the quick user guide',setBtn:'Open Settings',stBtn:'Open Settings: dark mode and Amankenzie Weather Station',
     locBtn:'Change location (press and hold to lock or unlock)',lockSw:'Location Lock: stay on the city you picked',shClose:'Close Location',d10close:'Close the 10-day forecast',wxClose:'Close Wind Studio',cnClose:'Close Conditions',gClose:'Close the guide',stClose:'Close Settings',stLoc:'Open the Locations list',gps:'Use this device’s location',tpGo:'Connect your Tempest station',tpDel:'Remove the token from this device',tpCopy:'Copy the token so you can paste it into another app',tpcNo:'Cancel and keep the token',lgGo:'Connect to your Logs online copy',lgRun:'Run the learned forecast tests again',lgCopy:'Copy the Logs token so you can paste it into another app',lgDel:'Remove the Logs token from this device',lgcNo:'Cancel and keep the Logs token',lgcYes:'Delete the Logs token from this device',tpcYes:'Delete the token from this device'};
   Object.keys(MAP).forEach(id=>{ const el=document.getElementById(id); if(el&&MAP[id]) el.dataset.hint=MAP[id] });
   const text=b=>{ if(b.dataset.hint) return b.dataset.hint; if(b.dataset.m) return b.dataset.m==='eve'?'Show tonight, 6–10 PM':'Show conditions now'; if(b.dataset.dm) return {on:'Always use the night look',off:'Always use the day look',auto:'Follow daylight where you are'}[b.dataset.dm];
@@ -3914,7 +3915,7 @@ function openGuide(){ $('#gShoe').innerHTML=SHOE; $('#gVer').innerHTML='<span cl
   { const gb=$('#guide .gb'), bi=$('#gBice'), on=!$('#bice').hidden; if(bi) on?gb.prepend(bi):gb.append(bi) }   // v2.58: black ice leads the guide only when it applies, otherwise it sits last
   $('#guide').hidden=false; $('#guide .gb').scrollTop=0 }
 function closeGuide(){ $('#guide').hidden=true }
-$('#helpBtn').onclick=openGuide; $('#gClose').onclick=closeGuide;
+$('#helpBtn').onclick=openGuide; $('#setBtn').onclick=openSettings;   /* v2.231: Settings gear on the main page */ $('#gClose').onclick=closeGuide;
 $('#guide').addEventListener('click',e=>{ if(e.target.id==='guide') closeGuide() });
 addEventListener('keydown',e=>{ if(e.key==='Escape'&&!$('#guide').hidden) closeGuide() });
 /* ---- v2.140: iPad landscape: press and hold the Wind box to open the Wind Studio, six live views of the current wind ---- */
