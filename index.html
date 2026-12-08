@@ -1662,7 +1662,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
     <div id="recent"></div>
     <div class="shh" id="savedH">Saved · top is Home · hold to drag</div>
     <div id="saved"></div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.231)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.232)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -1693,7 +1693,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
       <div class="tpr" id="lgR3"><i></i><span>Environment Canada city page: not connected</span></div>
       <button class="tpx" id="lgRun" type="button" hidden>Run tests again</button> <button class="tpx" id="lgCopy" type="button" hidden>Copy token</button> <button class="tpx" id="lgDel" type="button" hidden>Remove token</button>
     </div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.231)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.232)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="lgConfirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="lgcT">
@@ -1802,7 +1802,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
 
 <script>
 'use strict';
-const VER='2.231';
+const VER='2.232';
 /* v2.228: iPad landscape: the white and yellow forecast brackets are hidden but still worked out. Set FC_BRACKETS to true to show them again */
 const FC_BRACKETS=false; document.documentElement.classList.toggle('noFcBr',!FC_BRACKETS);
 const LIKE=matchMedia('(max-width:900px), ' + '(min-width:901px) and (min-height:600px) and (orientation:landscape)');   // v2.59: phone look: phones, and iPad landscape
@@ -2579,6 +2579,10 @@ const LG=(()=>{
   function lrn(t){
     if(!on()||!fcOK()) return null; const E=ep(t); if(E==null) return null;
     const H=st.fc.hourly.filter(h=>h.temp_l!=null).map(h=>({m:h.t+1800,T:h.temp_l,W:h.wind_kmh}));
+    const dew=st.fc.now?st.fc.now.dew:null;
+    /* v2.232: just after the half hour, Station's first learned hour already starts at the next whole hour, so the next column sits
+       up to an hour before its middle: use that first hour as it is (it is what Station scores as 1 hour out) */
+    if(H.length&&E<H[0].m&&E>=H[0].m-3600) return {t:H[0].T,f:feels(H[0].T,H[0].W,dew)};
     for(let i=0;i<H.length-1;i++){ const a=H[i],b=H[i+1]; if(E>=a.m&&E<=b.m){ const f=(E-a.m)/(b.m-a.m), T=a.T+(b.T-a.T)*f, W=(a.W!=null&&b.W!=null)?a.W+(b.W-a.W)*f:(a.W??b.W);
       return {t:T,f:feels(T,W,st.fc.now?st.fc.now.dew:null)} } }
     return null }
