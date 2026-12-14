@@ -1364,6 +1364,13 @@ body:not(.locked) .loc svg{fill:#f4b942}
   html:not(.mac) #nowWind .st.wind>.w5 .w5l{font-size:12.5px}
   html:not(.mac) #nowWind .st.wind>.w5 .w5v{font-size:15px}
 }
+/* v2.233: iPad landscape: "Overcast" sits higher and the Wind box is taller, with the 5-Minute Average on its own line below the wind wording (it overlapped "Gentle Breeze") */
+@media (min-width:901px) and (min-height:600px) and (orientation:landscape){
+  html:not(.mac) .cond{margin-top:-12px}
+  html:not(.mac) #nowWind .st.wind{height:130px;padding-bottom:26px}
+  html:not(.mac) #nowWind .st.wind .wdial{top:calc(50% - 10px)}
+  html:not(.mac) #nowWind .st.wind>.w5{bottom:6px}
+}
 @media (max-width:900px){
   #nowWind .st.wind{height:112px}
   #nowWind .st.wind .w5l{font-size:11.5px}
@@ -1662,7 +1669,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
     <div id="recent"></div>
     <div class="shh" id="savedH">Saved · top is Home · hold to drag</div>
     <div id="saved"></div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.232)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.233)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -1693,7 +1700,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
       <div class="tpr" id="lgR3"><i></i><span>Environment Canada city page: not connected</span></div>
       <button class="tpx" id="lgRun" type="button" hidden>Run tests again</button> <button class="tpx" id="lgCopy" type="button" hidden>Copy token</button> <button class="tpx" id="lgDel" type="button" hidden>Remove token</button>
     </div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.232)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.233)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="lgConfirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="lgcT">
@@ -1802,7 +1809,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
 
 <script>
 'use strict';
-const VER='2.232';
+const VER='2.233';
 /* v2.228: iPad landscape: the white and yellow forecast brackets are hidden but still worked out. Set FC_BRACKETS to true to show them again */
 const FC_BRACKETS=false; document.documentElement.classList.toggle('noFcBr',!FC_BRACKETS);
 const LIKE=matchMedia('(max-width:900px), ' + '(min-width:901px) and (min-height:600px) and (orientation:landscape)');   // v2.59: phone look: phones, and iPad landscape
