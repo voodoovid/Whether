@@ -1669,7 +1669,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
     <div id="recent"></div>
     <div class="shh" id="savedH">Saved · top is Home · hold to drag</div>
     <div id="saved"></div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.233)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.234)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -1700,7 +1700,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
       <div class="tpr" id="lgR3"><i></i><span>Environment Canada city page: not connected</span></div>
       <button class="tpx" id="lgRun" type="button" hidden>Run tests again</button> <button class="tpx" id="lgCopy" type="button" hidden>Copy token</button> <button class="tpx" id="lgDel" type="button" hidden>Remove token</button>
     </div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.233)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.234)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="lgConfirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="lgcT">
@@ -1809,7 +1809,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
 
 <script>
 'use strict';
-const VER='2.233';
+const VER='2.234';
 /* v2.228: iPad landscape: the white and yellow forecast brackets are hidden but still worked out. Set FC_BRACKETS to true to show them again */
 const FC_BRACKETS=false; document.documentElement.classList.toggle('noFcBr',!FC_BRACKETS);
 const LIKE=matchMedia('(max-width:900px), ' + '(min-width:901px) and (min-height:600px) and (orientation:landscape)');   // v2.59: phone look: phones, and iPad landscape
@@ -2281,7 +2281,7 @@ function rainPass(j){
 const IPADL=()=>!phoneMQ.matches&&matchMedia('(hover:none) and (pointer:coarse)').matches;
 const TW=(()=>{
   const REST='https://swd.weatherflow.com/swd/rest', WSU='wss://ws.weatherflow.com/swd/data', KEY='tempestToken';
-  const st={token:'',station:null,ws:null,retry:0,timer:null,manual:false,lastMsg:0,obs:null,obsAt:0,rapid:null,rapidAt:0,dayTotal:null,extra:0,dayMin:null,extraMin:0,seenT:0,logT:0,rainLog:[],wasOn:false,lastWord:'',raw:null,cc:null,gh:[],bh:[],hw:{fw:null,hubFw:null,rssi:null,hubRssi:null,up:null}};
+  const st={token:'',station:null,ws:null,retry:0,timer:null,manual:false,lastMsg:0,obs:null,obsAt:0,rapid:null,rapidAt:0,dayTotal:null,extra:0,dayMin:null,extraMin:0,seenT:0,logT:0,rainLog:[],wasOn:false,lastWord:'',raw:null,cc:null,gh:[],wa:[],bh:[],hw:{fw:null,hubFw:null,rssi:null,hubRssi:null,up:null}};
   try{ st.token=localStorage.getItem(KEY)||'' }catch(e){}
   const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const isHome=()=>{ try{ return !!S.loc&&key(S.loc)===key(homeLoc()) }catch(e){ return false } };
@@ -2301,6 +2301,17 @@ const TW=(()=>{
     /* v2.208: between 10° and 27° there was no adjustment at all, so feels-like just echoed the air temp. Now the same humidity + wind formula (Steadman, the one the forecast's hourly "Feels" uses) covers that range */
     if(rh!=null&&!isNaN(rh)){ const e=(rh/100)*6.105*Math.exp(17.27*t/(237.7+t)); return t+0.33*e-0.70*ms-4.00 }
     return t }
+  /* v2.234: feels like uses the station's average wind over the last 10 minutes, not the wind at one instant, so a lull or gust can't swing it.
+     Built from the station's own one-minute averages; the last 10 minutes are fetched on opening, so there is nothing to wait for */
+  function waAdd(t,ms,min){ if(t==null||ms==null||isNaN(ms)||st.wa.some(x=>x.t===t)) return; st.wa.push({t,ms:+ms,min:min||1});
+    const cut=Date.now()/1000-900; st.wa=st.wa.filter(x=>x.t>cut) }
+  function wind10(){ const cut=Date.now()/1000-600; let a=0,n=0; for(const x of st.wa) if(x.t>cut){ a+=x.ms*x.min; n+=x.min }
+    return n?a/n:(st.obs?st.obs.avg:0) }   // m/s
+  async function loadWind10(){ const s0=st.station; if(!s0||!st.token) return;
+    try{ const b=Math.floor(Date.now()/1000), h=await getJSON('/observations/device/'+s0.deviceId,{time_start:b-660,time_end:b});
+      if(st.station!==s0) return;
+      for(const o of (h.obs||[])) if(o) waAdd(o[0],o[2],o[17]);
+      if(S.data&&on()){ rt=Date.now(); render() } }catch(e){} }   // no history: the average simply builds from the live readings
   function rain1h(){ const cut=Date.now()/1000-3600; st.rainLog=st.rainLog.filter(r=>r.t>cut); return st.rainLog.reduce((a,r)=>a+r.mm,0) }
   const rainToday=()=>st.dayTotal==null?null:st.dayTotal+st.extra;
   const rainMinToday=()=>st.dayMin==null?null:st.dayMin+st.extraMin;   // v2.130
@@ -2313,7 +2324,7 @@ const TW=(()=>{
     let code=C.weather_code, pr=C.precipitation;
     if(!wet10&&WET(code)){ const cc=C.cloud_cover??90; code=cc>=85?3:cc>=50?2:1; pr=0 }
     else if(wet10&&!WET(code)&&!SNOWY(code)){ const mmh=(o.rain||0)*60; code=mmh>=7.6?65:mmh>=2.5?63:61; pr=Math.max(pr||0,o.rain||0) }
-    return {...C,weather_code:code,precipitation:pr,temperature_2m:o.temp,apparent_temperature:feels(o.temp,o.rh,w.kmh/3.6),relative_humidity_2m:(IPADL()&&o.rh!=null)?o.rh:C.relative_humidity_2m,wind_speed_10m:w.kmh,wind_gusts_10m:w.gust,wind_direction_10m:w.dir,
+    return {...C,weather_code:code,precipitation:pr,temperature_2m:o.temp,apparent_temperature:feels(o.temp,o.rh,wind10()),relative_humidity_2m:(IPADL()&&o.rh!=null)?o.rh:C.relative_humidity_2m,wind_speed_10m:w.kmh,wind_gusts_10m:w.gust,wind_direction_10m:w.dir,
       _live:1,_uv:o.uv,_rain1h:rain1h(),_rate:(o.rain||0)*60,_raining:o.ptype>0,_today:rainToday(),_rmin:rainMinToday(),_t:o.t*1000};
   }
 
@@ -2453,6 +2464,7 @@ const TW=(()=>{
     if(temp==null||isNaN(temp)) return;
     st.raw=o; ghPush((gust||0)*3.6); mark(4,'pass','First full reading: received at '+new Date(t*1000).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'}));   // v2.173: the whole reading, for the Conditions pop-up
     if(o[16]!=null&&(!st.bh.length||st.bh[st.bh.length-1].t!==t)){ st.bh.push({t,v:o[16]}); while(st.bh.length&&t-st.bh[0].t>1800) st.bh.shift() }
+    waAdd(t,avg||0,o[17]);   // v2.234
     st.obs={t,lull,avg:avg||0,gust:gust||0,dir:dir||0,temp,rh:rh==null?50:rh,rain:rain||0,ptype:ptype||0,uv:(uv==null||isNaN(uv))?null:uv}; st.obsAt=Date.now();
     if(t>st.seenT){ st.extra+=rain||0; if((rain||0)>0) st.extraMin+=(o[17]||1); st.seenT=t }          // added on top of the fetched daily total
     if(t>st.logT){ st.logT=t; st.rainLog.push({t,mm:rain||0}) }   // the last hour's rain, from the live readings
@@ -2508,11 +2520,11 @@ const TW=(()=>{
   }
   async function start(){
     ui(); if(!st.token) return;
-    if(await findStation()){ connect(); loadSeed(false); loadChecks() }
+    if(await findStation()){ connect(); loadWind10(); loadSeed(false); loadChecks() }
   }
   function forget(){
     stopWS(); try{ localStorage.removeItem(KEY) }catch(e){}
-    st.token=''; st.station=null; st.obs=null; st.obsAt=0; st.rapid=null; st.dayTotal=null; st.extra=0; st.dayMin=null; st.extraMin=0; st.rainLog=[]; st.logT=0; st.wasOn=false;
+    st.token=''; st.station=null; st.wa=[]; st.obs=null; st.obsAt=0; st.rapid=null; st.dayTotal=null; st.extra=0; st.dayMin=null; st.extraMin=0; st.rainLog=[]; st.logT=0; st.wasOn=false;
     ui(); if(S.data) render();
   }
   const form=document.getElementById('tpForm');
@@ -2544,6 +2556,7 @@ const TW=(()=>{
      (about 10 open at once per account, shared by every token); open a fresh one when back in view */
   const hideFeed=()=>{ if(st.ws||st.timer){ stopWS(); mark(2,'','Live feed: paused while the app is hidden') } };
   document.addEventListener('visibilitychange',()=>{ if(document.hidden){ hideFeed(); return } startDial();
+    if(st.token&&st.station) loadWind10();   // v2.234: fill in the minutes missed while hidden
     if(st.token&&st.station) loadSeed(true);   // v2.164: the live feed sleeps while hidden, so fetch Tempest's rain total again on return
     if(st.token&&st.station&&(!st.ws||st.ws.readyState>1||Date.now()-st.lastMsg>45000)){ stopWS(); connect() } });
   addEventListener('pagehide',hideFeed);
@@ -2554,7 +2567,7 @@ const TW=(()=>{
     if(p&&q) return p.v+(q.v-p.v)*(n-p.t)/(q.t-p.t);
     const e=p||q; return Math.abs(e.t-n)<5400?e.v:null };   // v2.158: Tempest's forecast temperature for this very moment
   const wind=()=>shown()?{...windNow(),live:true,rapid:rapidOk()}:null;   // v2.140: for the Wind Studio pop-up
-  const snap=()=>({token:!!st.token,home:isHome(),fresh:fresh(),raw:st.raw,cc:st.cc,gh:st.gh,bh:st.bh,hw:st.hw});   // v2.173
+  const snap=()=>({token:!!st.token,home:isHome(),fresh:fresh(),raw:st.raw,cc:st.cc,gh:st.gh,bh:st.bh,hw:st.hw,w10:wind10()*3.6});   // v2.173
   return {overlay,mount,start,fcT,fcF,fcNow,wind,snap,at:()=>st.obs?st.obs.t*1000:Date.now()};
 })();
 /* v2.229: Amankenzie Learned forecast (hours 1–3) and Environment Canada's city-page feels-like (hours 4–24), home location, iPad landscape.
@@ -2917,7 +2930,7 @@ const CN=(()=>{
     const wb=cc.wet_bulb_temperature!=null?cc.wet_bulb_temperature:wetBulb(temp,rh);
     const dl=cc.delta_t!=null?cc.delta_t:temp-wb;
     const dens=cc.air_density!=null?cc.air_density:airDens(temp,rh,pres);
-    const kmh=avg*3.6, perH=rain*60/(iv||1);
+    const kmh=s.w10, perH=rain*60/(iv||1);
     const hi=(temp>=26.7&&rh>=40)?heatIdx(temp,rh):null;
     const wc=(temp<=10&&kmh>4.8)?13.12+0.6215*temp-11.37*Math.pow(kmh,0.16)+0.3965*temp*Math.pow(kmh,0.16):null;
     const gh=s.gh.map(p=>p.v), high=gh.length?Math.max(...gh,gust*3.6):gust*3.6;
