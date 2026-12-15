@@ -1360,9 +1360,9 @@ body:not(.locked) .loc svg{fill:#f4b942}
 .st.wind .w5v{font-size:16px;font-weight:800}
 @media (min-width:901px) and (min-height:600px) and (orientation:landscape){
   html:not(.mac) #nowWind .st.wind{grid-template-rows:auto auto auto auto;height:112px}
-  html:not(.mac) #nowWind .st.wind>.w5{position:absolute;left:0;right:0;bottom:5px;margin:0;flex-direction:row;justify-content:center;align-items:baseline;gap:6px;margin-top:1px}
-  html:not(.mac) #nowWind .st.wind>.w5 .w5l{font-size:12.5px}
-  html:not(.mac) #nowWind .st.wind>.w5 .w5v{font-size:15px}
+  html:not(.mac) #nowWind .st.wind>.w5{position:absolute;left:0;right:0;bottom:5px;margin:0;flex-direction:row;justify-content:center;align-items:baseline;gap:6px;margin-top:1px;font-size:12.5px}
+  html:not(.mac) #nowWind .st.wind>.w5 .w5l{font-size:1em}
+  html:not(.mac) #nowWind .st.wind>.w5 .w5v{font-size:1.2em}
 }
 /* v2.233: iPad landscape: "Overcast" sits higher and the Wind box is taller, with the 5-Minute Average on its own line below the wind wording (it overlapped "Gentle Breeze") */
 @media (min-width:901px) and (min-height:600px) and (orientation:landscape){
@@ -1373,8 +1373,12 @@ body:not(.locked) .loc svg{fill:#f4b942}
 }
 @media (max-width:900px){
   #nowWind .st.wind{height:112px}
-  #nowWind .st.wind .w5l{font-size:11.5px}
-  #nowWind .st.wind .w5v{font-size:15px}
+  /* v2.235: the 5-Minute Average has its own full-width line along the bottom of the box, as on iPad landscape (its label was cut off beside the dial) */
+  #nowWind .st.wind.hasd{padding-bottom:23px}
+  #nowWind .st.wind.hasd .wdial{top:calc(50% - 9px)}
+  #nowWind .st.wind .w5{position:absolute;left:0;right:0;bottom:5px;margin:0;flex-direction:row;justify-content:center;align-items:baseline;gap:4px;font-size:11.5px}
+  #nowWind .st.wind .w5l{font-size:1em}
+  #nowWind .st.wind .w5v{font-size:1.14em}
 }
 /* day page */
 @media (min-width:901px){ body.dayv .daybadge{position:absolute;margin:0;z-index:7} }
@@ -1669,7 +1673,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
     <div id="recent"></div>
     <div class="shh" id="savedH">Saved · top is Home · hold to drag</div>
     <div id="saved"></div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.234)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.235)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -1700,7 +1704,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
       <div class="tpr" id="lgR3"><i></i><span>Environment Canada city page: not connected</span></div>
       <button class="tpx" id="lgRun" type="button" hidden>Run tests again</button> <button class="tpx" id="lgCopy" type="button" hidden>Copy token</button> <button class="tpx" id="lgDel" type="button" hidden>Remove token</button>
     </div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.234)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.235)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="lgConfirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="lgcT">
@@ -1809,7 +1813,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
 
 <script>
 'use strict';
-const VER='2.234';
+const VER='2.235';
 /* v2.228: iPad landscape: the white and yellow forecast brackets are hidden but still worked out. Set FC_BRACKETS to true to show them again */
 const FC_BRACKETS=false; document.documentElement.classList.toggle('noFcBr',!FC_BRACKETS);
 const LIKE=matchMedia('(max-width:900px), ' + '(min-width:901px) and (min-height:600px) and (orientation:landscape)');   // v2.59: phone look: phones, and iPad landscape
@@ -2307,6 +2311,8 @@ const TW=(()=>{
     const cut=Date.now()/1000-900; st.wa=st.wa.filter(x=>x.t>cut) }
   function wind10(){ const cut=Date.now()/1000-600; let a=0,n=0; for(const x of st.wa) if(x.t>cut){ a+=x.ms*x.min; n+=x.min }
     return n?a/n:(st.obs?st.obs.avg:0) }   // m/s
+  /* v2.235: average wind in km/h over the last few minutes from the same station minutes, so the 5-Minute Average is ready on opening; null until 3 minutes are in */
+  function windAvg(ms){ const cut=(Date.now()-ms)/1000; let a=0,n=0; for(const x of st.wa) if(x.t>cut){ a+=x.ms*x.min; n+=x.min } return on()&&n>=3?a/n*3.6:null }
   async function loadWind10(){ const s0=st.station; if(!s0||!st.token) return;
     try{ const b=Math.floor(Date.now()/1000), h=await getJSON('/observations/device/'+s0.deviceId,{time_start:b-660,time_end:b});
       if(st.station!==s0) return;
@@ -2568,7 +2574,7 @@ const TW=(()=>{
     const e=p||q; return Math.abs(e.t-n)<5400?e.v:null };   // v2.158: Tempest's forecast temperature for this very moment
   const wind=()=>shown()?{...windNow(),live:true,rapid:rapidOk()}:null;   // v2.140: for the Wind Studio pop-up
   const snap=()=>({token:!!st.token,home:isHome(),fresh:fresh(),raw:st.raw,cc:st.cc,gh:st.gh,bh:st.bh,hw:st.hw,w10:wind10()*3.6});   // v2.173
-  return {overlay,mount,start,fcT,fcF,fcNow,wind,snap,at:()=>st.obs?st.obs.t*1000:Date.now()};
+  return {overlay,mount,start,fcT,fcF,fcNow,wind,windAvg,snap,at:()=>st.obs?st.obs.t*1000:Date.now()};
 })();
 /* v2.229: Amankenzie Learned forecast (hours 1–3) and Environment Canada's city-page feels-like (hours 4–24), home location, iPad landscape.
    Both come from the copy your Mac mini pushes to the private Logs repo every 15 minutes (Station server v1.23 adds the city page),
@@ -3662,6 +3668,7 @@ function fitText(){
     el.style.fontSize='';
     const left=el.closest('.nowmain'); let avail=left?leftAvail:inner(el.parentElement);
     if(el.classList.contains('bigt')){ const ic=el.closest('.nowtop')?.querySelector('.ic'); avail=leftAvail-(ic?ic.getBoundingClientRect().width/SC-22:0)-8 }
+    if(el.classList.contains('w5')){ const bx=el.closest('.st'); if(bx) avail=bx.clientWidth-14 }   // v2.235: the 5-Minute Average always fits its own box, with a margin each side
     if(!avail) return;
     rg.selectNodeContents(el); let w=rg.getBoundingClientRect().width/SC, fs=parseFloat(getComputedStyle(el).fontSize);
     if(w>avail+0.5){ el.style.fontSize=Math.max(9,Math.floor(fs*avail/w*10)/10-0.2)+'px' }
@@ -4264,7 +4271,7 @@ const WX=(()=>{
   document.addEventListener('pointermove',e=>{ if(t&&(Math.abs(e.clientX-x0)>10||Math.abs(e.clientY-y0)>10)) clr() },true);
   ['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,clr,true));
   document.addEventListener('contextmenu',e=>{ if(wxOK()&&e.target.closest&&e.target.closest('.now .st.wind')) e.preventDefault() });
-  const avg=ms=>{ const n=Date.now(), b=BUF.filter(q=>q.live&&n-q.t<=ms); return b.length>=6?b.reduce((a,q)=>a+q.k,0)/b.length:null };   // v2.168: for the main Wind box
+  const avg=ms=>{ const a=TW.windAvg(ms); if(a!=null) return a; const n=Date.now(), b=BUF.filter(q=>q.live&&n-q.t<=ms); return b.length>=6?b.reduce((a,q)=>a+q.k,0)/b.length:null };   // v2.168: for the main Wind box
   return {show,hide,avg};
 })();
 {const ln=$('#locName'),sync=()=>{$('#dlocName').textContent=ln.textContent}; sync(); new MutationObserver(sync).observe(ln,{childList:true,characterData:true,subtree:true})} $('#shClose').onclick=closeSheet;
