@@ -1376,6 +1376,20 @@ body:not(.locked) .loc svg{fill:#f4b942}
   html:not(.mac) #nowWind .st.wind .wdial{top:calc(50% - 10px)}
   html:not(.mac) #nowWind .st.wind>.w5{bottom:6px}
 }
+/* v2.237: iPad landscape: smaller location button, larger Current/Tonight switch, and the switch, temperature and icon moved up so the condition wording has clear space under the temperature */
+@media (min-width:901px) and (min-height:600px) and (orientation:landscape){
+  html:not(.mac) .now>.loc{font-size:20px;gap:8px;padding:6px 15px 6px 11px;min-height:40px}
+  html:not(.mac) .now>.loc svg{width:19px;height:19px}
+  html:not(.mac) .now>.loc .chev{width:13px;height:13px}
+  html:not(.mac) .nowside{margin-top:-31px}
+  html:not(.mac) .curk.mode{margin-bottom:0}
+  html:not(.mac) .curk.mode button{font-size:14px;padding:7px 11px}
+  html:not(.mac) .cond{margin-top:-4px}
+}
+/* v2.237: 13-inch iPad: its larger dial and text need a wider Wind box ("From" sat right against the dial) */
+@media (min-width:901px) and (min-height:901px) and (orientation:landscape){
+  html:not(.mac) #nowWind .st.wind{width:min(344px,calc(100cqw - min(224px,17vw) - 14px))}
+}
 @media (max-width:900px){
   #nowWind .st.wind{height:112px}
   /* v2.235: the 5-Minute Average has its own full-width line along the bottom of the box, as on iPad landscape (its label was cut off beside the dial) */
@@ -1678,7 +1692,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
     <div id="recent"></div>
     <div class="shh" id="savedH">Saved · top is Home · hold to drag</div>
     <div id="saved"></div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.236)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.237)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="settings" hidden role="dialog" aria-modal="true" aria-labelledby="stTitle">
@@ -1709,7 +1723,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
       <div class="tpr" id="lgR3"><i></i><span>Environment Canada city page: not connected</span></div>
       <button class="tpx" id="lgRun" type="button" hidden>Run tests again</button> <button class="tpx" id="lgCopy" type="button" hidden>Copy token</button> <button class="tpx" id="lgDel" type="button" hidden>Remove token</button>
     </div>
-    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.236)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
+    <div class="ver">Whether <span style="color:#f4b942">(or not)</span> <span class="verN">(v2.237)</span> · Environment Canada GEM via <a style="color:inherit" href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a></div>
   </div>
 </div>
 <div id="lgConfirm" hidden role="alertdialog" aria-modal="true" aria-labelledby="lgcT">
@@ -1818,7 +1832,7 @@ body:not(.locked) .loc svg{fill:#f4b942}
 
 <script>
 'use strict';
-const VER='2.236';
+const VER='2.237';
 /* v2.228: iPad landscape: the white and yellow forecast brackets are hidden but still worked out. Set FC_BRACKETS to true to show them again */
 const FC_BRACKETS=false; document.documentElement.classList.toggle('noFcBr',!FC_BRACKETS);
 const LIKE=matchMedia('(max-width:900px), ' + '(min-width:901px) and (min-height:600px) and (orientation:landscape)');   // v2.59: phone look: phones, and iPad landscape
